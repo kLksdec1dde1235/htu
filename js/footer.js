@@ -1,4 +1,4 @@
-/*! HTU CMS site d9cb7295 */
+/*! HTU CMS site 846db62d */
 // ./js/footer.js — HTU 푸터 (HTU CMS 연동판)
 // 회사 정보 · 푸터 메뉴 · 패밀리 사이트 · SNS · 정책 링크는 관리자 > 푸터 · 관련 사이트 에서 수정합니다.
 (function () {
@@ -387,6 +387,12 @@
     #footerElite .policy a{ color:#d7dde6; font-weight:700; font-size:.82rem; }
     #footerElite .policy a:first-child{ color:#7fd3b8; }
     #footerElite .familyArea[hidden]{ display:none; }
+    /* 한국어가 아닐 때: 긴 메뉴 이름(예: Affiliated Independent Research Institute)을 칸 안에서 줄바꿈 → 가로 넘침 방지 */
+    html:not([lang="ko"]) #footerElite h4,
+    html:not([lang="ko"]) #footerElite .col a{ white-space:normal; overflow-wrap:anywhere; word-break:normal; }
+    html:not([lang="ko"]) #footerElite .col{ min-width:0; }
+    @media(max-width:900px){ html:not([lang="ko"]) #footerElite .menuRow{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media(max-width:600px){ html:not([lang="ko"]) #footerElite .menuRow{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media(min-width:901px){
       #footerElite .menuRow{ grid-template-columns:repeat(var(--cols,5),minmax(0,1fr)); }
       #footerElite .menuRow.is-dense{ gap:2rem 1.6rem; }

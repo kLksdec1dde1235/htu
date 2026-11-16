@@ -1,5 +1,5 @@
-/*! HTU CMS site d9cb7295 */
-window.HTU_SITE_VERSION = 'd9cb7295';
+/*! HTU CMS site 846db62d */
+window.HTU_SITE_VERSION = '846db62d';
 // ./menu3.js — HTU 헤더 메뉴 (HTU CMS 연동판)
 // 메뉴 · 로고는 관리자 > 헤더 메뉴 에서 수정합니다.
 // 관리자에 연결되지 않으면 아래 DEFAULT 메뉴로 표시됩니다.
@@ -466,8 +466,8 @@ window.HTU_SITE_VERSION = 'd9cb7295';
   var scriptsP = null;
   function ensureScripts() {
     if (!scriptsP) {
-      scriptsP = (endpoint() ? Promise.resolve() : loadScript('./js/htu-cms-config.js?v=d9cb7295'))
-        .then(function () { return window.HTU_I18N ? null : loadScript('./js/htu-i18n.js?v=d9cb7295'); })
+      scriptsP = (endpoint() ? Promise.resolve() : loadScript('./js/htu-cms-config.js?v=846db62d'))
+        .then(function () { return window.HTU_I18N ? null : loadScript('./js/htu-i18n.js?v=846db62d'); })
         .then(function () { return endpoint(); });
     }
     return scriptsP;
@@ -616,7 +616,7 @@ window.HTU_SITE_VERSION = 'd9cb7295';
     root.querySelector('.mlist').innerHTML = normal.map(function (it) {
       var kids = it.children || [];
       if (!kids.length) return '<li><a' + linkAttrs(it) + '>' + esc(it.label) + (it.external ? EXT : '') + '</a></li>';
-      var list = (it.url ? [{ label: it.label + ' 바로가기', url: it.url, new_tab: it.new_tab, external: it.external }] : []).concat(kids);
+      var list = (it.url ? [{ label: it.label, url: it.url, new_tab: it.new_tab, external: it.external }] : []).concat(kids);
       return '<li><button class="m-acc-btn" type="button" aria-expanded="false"><span>' + esc(it.label) + '</span>' + ARROW + '</button>' +
         '<ul class="m-sub-list">' + list.map(function (c) { return '<li><a' + linkAttrs(c) + '>' + esc(c.label) + (c.external ? EXT : '') + '</a></li>'; }).join('') + '</ul></li>';
     }).join('') + ctas.map(function (c) {

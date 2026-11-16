@@ -1,4 +1,4 @@
-/*! HTU CMS site d9cb7295 */
+/*! HTU CMS site 846db62d */
 /* =====================================================================
    HTU 다국어 — 언어 선택 · 페이지 문구 자동 번역 (모든 페이지 공용)
    - 언어 결정: ?lang= → 방문자가 직접 고른 언어 → 첫 방문은 접속 국가(관리자 서버가 판별) → 한국어
@@ -81,7 +81,8 @@
     // 글자가 칸 밖으로 넘치지 않게: 긴 단어 · 주소는 줄바꿈, 중국어 · 일본어는 띄어쓰기가 없어 keep-all 을 풀어야 줄이 바뀜
     + ' body *{overflow-wrap:break-word}'
     + ' html[lang^="zh"] body *,html[lang^="ja"] body *{word-break:normal!important;line-break:auto;overflow-wrap:anywhere}'
-    + ' html:not([lang="ko"]) body p,html:not([lang="ko"]) body li,html:not([lang="ko"]) body h1,html:not([lang="ko"]) body h2,html:not([lang="ko"]) body h3,html:not([lang="ko"]) body h4,html:not([lang="ko"]) body span,html:not([lang="ko"]) body a,html:not([lang="ko"]) body div{word-break:normal!important;hyphens:auto}';
+    + ' html:not([lang="ko"]) body p,html:not([lang="ko"]) body li,html:not([lang="ko"]) body h1,html:not([lang="ko"]) body h2,html:not([lang="ko"]) body h3,html:not([lang="ko"]) body h4,html:not([lang="ko"]) body span,html:not([lang="ko"]) body a,html:not([lang="ko"]) body div{word-break:normal!important;hyphens:manual}'
+    + ' html:not([lang="ko"]){overflow-x:clip}';
   document.head.appendChild(style);
   function hide(ms) {
     document.documentElement.classList.add('htu-tr-wait');
